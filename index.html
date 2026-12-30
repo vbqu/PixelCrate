@@ -287,6 +287,54 @@
         font-size: 11px;
       }
     }
+  
+    /* Local glass surfaces. No external fonts or images. */
+    body {
+      --glow: #91acff;
+      --halo: #b585ff;
+      --edge: #ffffffdd;
+      --surface: linear-gradient(140deg,#ffffffd9,#ffffff85);
+      --depth: #1a375635;
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 75% 74% at 2% 0%, #91acff65, transparent 80%),
+        radial-gradient(ellipse 56% 64% at 99% 40%, #b585ff48, transparent 86%),
+        linear-gradient(155deg, #f7f9ff,#eff4fc 68%,#fafcff);
+      background-attachment: fixed;
+    }
+    header { border-color: var(--edge); }
+    .controls,.item {
+      background: var(--surface);
+      border: 1px solid var(--edge);
+      border-radius: 22px;
+      box-shadow: inset 0 1px 0 #ffffff35, 0 18px 50px -22px var(--depth);
+      backdrop-filter: blur(26px) saturate(135%);
+    }
+    button,select,input,textarea,.link {
+      border-radius: 11px;
+      transition: box-shadow .18s, transform .18s, border-color .18s;
+    }
+    button:enabled:hover,.link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -6px var(--depth);
+    }
+    button:enabled:active { transform: translateY(1px); }
+    :focus-visible { outline: 3px solid #2147bd; outline-offset: 3px; }
+    h1 { letter-spacing: -.055em; text-wrap: balance; }
+    h2 { letter-spacing: -.03em; }
+    .primary,.logo,.brand svg,header b:first-child {
+      filter: drop-shadow(0 5px 11px #91acff52);
+    }
+    input[type=range],input[type=checkbox]{accent-color: #2147bd}
+    @media(prefers-reduced-motion: reduce){
+      button,select,input,textarea,.link { transition:none; transform:none!important }
+    }
+    @media(max-width:600px){
+      .controls,.item {border-radius:16px}
+      button,select {min-height:38px}
+    }
+#drop{background:linear-gradient(110deg,#f9faff85,#d4ddff99);backdrop-filter:blur(18px);border-radius:22px}.controls{padding:20px}
   </style>
   <main>
     <header>
