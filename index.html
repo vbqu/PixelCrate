@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="UTF-8" />
+  <meta name="author" content="vbqu" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'"
+  />
+  <title>PixelCrate · vbqu</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --blue: #263fff;
+      --line: #deded9;
+      --ink: #191a20;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font:
+        16px Arial,
+        sans-serif;
+      background: #f7f7f3;
+    }
+    main {
+      width: min(1070px, 93%);
+      margin: auto;
+    }
+    header,
+    footer,
+    .row,
+    .title,
+    .controls,
+    .summary,
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 23px;
+      letter-spacing: -1px;
+    }
+    header svg {
+      width: 34px;
+    }
+    small,
+    .mono,
+    footer {
+      font: 13px monospace;
+      letter-spacing: 0;
+    }
+    small,
+    footer,
+    .muted {
+      color: #62646b;
+    }
+    .push {
+      margin-left: auto;
+    }
+    .badge {
+      font: 13px monospace;
+      letter-spacing: 0;
+    }
+    .badge:before {
+      content: "";
+      display: inline-block;
+      background: #17804d;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+    .title {
+      justify-content: space-between;
+      margin: 38px 0 30px;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 65px);
+      letter-spacing: -0.065em;
+      line-height: 1.04;
+      margin: 0;
+    }
+    em {
+      font-style: normal;
+      color: var(--blue);
+    }
+    p {
+      line-height: 1.5;
+      margin: 12px 0 0;
+    }
+    .title svg {
+      width: 170px;
+      margin-right: 22px;
+    }
+    .controls {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      align-items: end;
+      flex-wrap: wrap;
+    }
+    label {
+      font-weight: bold;
+      font-size: 13px;
+      flex: 1;
+      min-width: 132px;
+    }
+    input,
+    select,
+    button,
+    .link {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #cccdd4;
+      border-radius: 8px;
+      background: white;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+    input,
+    select {
+      display: block;
+      width: 100%;
+      margin-top: 9px;
+      font: 16px Arial;
+      height: 46px;
+    }
+    input {
+      cursor: text;
+    }
+    button,
+    .link {
+      font-weight: bold;
+      text-decoration: none;
+    }
+    button:hover,
+    .link:hover {
+      background: #eeefff;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .primary {
+      background: var(--blue);
+      color: white;
+      border-color: transparent;
+      height: 46px;
+    }
+    .primary:hover {
+      background: #192bbc;
+    }
+    #drop {
+      display: block;
+      width: 100%;
+      margin: 16px 0;
+      border: dashed 2px #a5b1ff;
+      background: #ecedff;
+      color: #1b2ac2;
+      padding: 40px 10px;
+      border-radius: 14px;
+      font-size: 20px;
+    }
+    #drop span {
+      display: block;
+      font: 14px Arial;
+      margin-top: 8px;
+      color: #50548b;
+    }
+    #drop.over,
+    #drop:hover {
+      background: #dde0ff;
+      border-color: var(--blue);
+    }
+    #drop.compact {
+      padding: 16px;
+      font-size: 16px;
+    }
+    .compact span {
+      display: none !important;
+    }
+    .summary {
+      flex-wrap: wrap;
+      margin: 24px 0 14px;
+    }
+    .summary strong {
+      font-size: 21px;
+      letter-spacing: -0.6px;
+    }
+    .item {
+      border-top: 1px solid var(--line);
+      padding: 13px 0;
+      font-size: 14px;
+    }
+    .item img {
+      width: 64px;
+      height: 54px;
+      object-fit: contain;
+      background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0/14px 14px;
+      border-radius: 6px;
+    }
+    .name {
+      min-width: 0;
+      flex: 1;
+    }
+    .name b {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .name small {
+      display: block;
+      margin-top: 6px;
+    }
+    .result {
+      font: 13px monospace;
+      color: #126346;
+    }
+    .fail {
+      color: #ac311a;
+    }
+    footer {
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #status {
+      margin: 12px 0;
+      line-height: 1.5;
+    }
+    :focus-visible {
+      outline: 3px solid #f29013;
+      outline-offset: 3px;
+    }
+    @media (max-width: 720px) {
+      .title svg,
+      header small {
+        display: none;
+      }
+      .controls {
+        padding: 13px;
+        gap: 10px;
+      }
+      .controls button {
+        flex: auto;
+      }
+      .title {
+        margin: 26px 0;
+      }
+      header {
+        gap: 7px;
+      }
+      .item {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .item img {
+        width: 44px;
+        height: 42px;
+      }
+      .name {
+        min-width: calc(100% - 60px);
+      }
+      .result {
+        max-width: 65%;
+        margin-right: auto;
+      }
+      .summary .push {
+        margin-left: 0;
+      }
+      .link,
+      .item button {
+        padding: 9px;
+      }
+      footer {
+        font-size: 11px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <svg viewBox="0 0 36 36" fill="#263fff" aria-hidden="true">
+        <path
+          d="M1 9 18 0 35 9 18 18ZM1 12 16.5 21V36L1 27ZM35 12 19.5 21V36L35 27Z"
+        />
+      </svg>
+      <b>PixelCrate</b><small>by vbqu</small
+      ><span class="badge push">Local only</span>
+    </header>
+    <section class="title">
+      <div>
+        <h1>Make every image<br />fit <em>the limit.</em></h1>
+        <p class="muted">
+          Pick a size per file. Compress a whole batch in your browser.
+        </p>
+      </div>
+      <svg viewBox="0 0 200 160" aria-hidden="true">
+        <path fill="#d9dcfa" d="M0 128 96 87 198 127 104 159Z" />
+        <path fill="#1427bc" d="M28 66 101 36 175 66 102 110Z" />
+        <g stroke="#191a20" stroke-width="2.5" stroke-linejoin="round">
+          <g transform="translate(42 28) rotate(-17)">
+            <rect fill="#fff" width="79" height="66" rx="4" />
+            <path fill="#ff856a" d="M8 8H71V52H8Z" />
+          </g>
+          <g transform="translate(85 8) rotate(12)">
+            <rect fill="white" width="78" height="75" rx="4" />
+            <path fill="#bbe8fd" d="M7 7H71V62H7Z" />
+            <circle fill="#ffdb54" cx="48" cy="24" r="8" />
+            <path fill="#19b687" d="M7 55 27 30 47 50 58 38 71 52V62H7Z" />
+          </g>
+        </g>
+        <path fill="#3048ff" d="M28 66 102 97V153L28 122Z" />
+        <path fill="#1327ae" d="M102 97 175 66V122L102 153Z" />
+        <path
+          fill="#758aff"
+          d="M28 66 102 97 83 117 8 85ZM102 97 175 66 194 83 120 117Z"
+        />
+        <path
+          stroke="white"
+          stroke-width="4"
+          d="M41 109 64 119M41 117 55 123"
+        />
+      </svg>
+    </section>
+    <form class="controls" id="settings">
+      <label
+        >Target per file (kB)<input
+          type="number"
+          id="target"
+          min="1"
+          max="50000"
+          required
+          value="500"
+      /></label>
+      <label
+        >Output<select id="format">
+          <option value="image/webp">WebP</option>
+          <option value="image/jpeg">JPEG · white background</option>
+        </select></label
+      >
+      <label
+        >Longest edge<select id="edge">
+          <option value="0">Keep if possible</option>
+          <option>2560</option>
+          <option>1920</option>
+          <option>1280</option>
+          <option>800</option>
+          <option>512</option>
+        </select></label
+      >
+      <button class="primary" id="run">Choose images</button>
+    </form>
+    <input
+      type="file"
+      id="picker"
+      hidden
+      multiple
+      accept="image/png,image/jpeg,image/webp"
+    />
+    <button id="drop">
+      + Drop images here or browse<span
+        >JPG, PNG or WebP · up to 50 still images</span
+      >
+    </button>
+    <div class="summary" hidden id="summary">
+      <strong id="total"></strong><button class="push" id="clear">Clear</button
+      ><button class="primary" disabled id="zip">Download ZIP</button>
+    </div>
+    <div class="mono" id="status" role="status"></div>
+    <div id="items"></div>
+    <footer>
+      PixelCrate / vbqu <span class="push">1 kB = 1,000 bytes</span>
+    </footer>
+  </main>
+  <script>
+    "use strict";
+    // PixelCrate by vbqu
+    const $ = (id) => document.getElementById(id);
+    const queue = [];
+    let busy = false;
+    const size = (n) =>
+      n >= 1e6 ? (n / 1e6).toFixed(2) + " MB" : Math.ceil(n / 1000) + " kB";
+    const message = (s) => ($("status").textContent = s);
+    function node(tag, text, cls) {
+      const el = document.createElement(tag);
+      el.className = cls || "";
+      el.textContent = text;
+      return el;
+    }
+    function resetResults() {
+      for (const row of queue) {
+        if (row.url) URL.revokeObjectURL(row.url);
+        row.url = null;
+        row.output = null;
+        row.result.textContent = "Ready";
+        row.link.hidden = true;
+      }
+      summary();
+    }
+    function summary() {
+      const count = queue.length;
+      const done = queue.filter((r) => r.output);
+      const bytes = done.reduce((sum, r) => sum + r.output.size, 0);
+      const before = done.reduce((sum, r) => sum + r.file.size, 0);
+      $("summary").hidden = !count;
+      $("drop").classList.toggle("compact", !!count);
+      $("run").textContent = count ? "Compress batch" : "Choose images";
+      $("total").textContent = done.length
+        ? done.length +
+          "/" +
+          count +
+          " ready · " +
+          size(before) +
+          " → " +
+          size(bytes)
+        : count + " selected";
+      $("zip").disabled = busy || !done.length;
+    }
+    function lock(on) {
+      busy = on;
+      for (const control of document.querySelectorAll("button,input,select"))
+        control.disabled = on;
+      summary();
+    }
+    function clear() {
+      resetResults();
+      for (const row of queue) URL.revokeObjectURL(row.source);
+      queue.length = 0;
+      $("items").replaceChildren();
+      summary();
+      message("");
+    }
+    function add(files) {
+      if (busy) return;
+      let skipped = 0;
+      let total = queue.reduce((sum, row) => sum + row.file.size, 0);
+      for (const file of files) {
+        if (
+          !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
+          queue.length >= 50 ||
+          file.size + total > 200e6
+        ) {
+          skipped++;
+          continue;
+        }
+        total += file.size;
+        const source = URL.createObjectURL(file);
+        const el = node("div", "", "item"),
+          thumb = node("img", ""),
+          name = node("div", "", "name");
+        thumb.src = source;
+        thumb.alt = "";
+        thumb.loading = "lazy";
+        name.append(node("b", file.name), node("small", size(file.size)));
+        const result = node("span", "Ready", "result"),
+          link = node("a", "Save", "link");
+        link.hidden = true;
+        const remove = node("button", "×");
+        remove.setAttribute("aria-label", "Remove " + file.name);
+        const row = { file, source, result, link };
+        remove.onclick = () => {
+          URL.revokeObjectURL(source);
+          if (row.url) URL.revokeObjectURL(row.url);
+          queue.splice(queue.indexOf(row), 1);
+          el.remove();
+          summary();
+          message("");
+        };
+        el.append(thumb, name, result, link, remove);
+        $("items").append(el);
+        queue.push(row);
+      }
+      summary();
+      message(
+        skipped
+          ? skipped +
+              " skipped. Use still JPG, PNG or WebP files, up to 50 images and 200 MB total."
+          : "",
+      );
+    }
+    function encode(canvas, type, quality) {
+      return new Promise((resolve, reject) =>
+        canvas.toBlob(
+          (blob) => {
+            if (blob?.type === type) resolve(blob);
+            else reject(Error("Encoder unavailable. Try JPEG."));
+          },
+          type,
+          quality,
+        ),
+      );
+    }
+    async function fit(file, type, limit, edge) {
+      const bitmap = await createImageBitmap(file);
+      const canvas = document.createElement("canvas");
+      try {
+        const { width: w, height: h } = bitmap;
+        let scale = Math.min(
+          1,
+          (edge || 8192) / Math.max(w, h),
+          Math.sqrt(24000000 / (w * h)),
+        );
+        const ctx = canvas.getContext("2d");
+        for (let pass = 0; pass < 14; pass++) {
+          const width = (canvas.width = Math.max(1, Math.round(w * scale)));
+          const height = (canvas.height = Math.max(1, Math.round(h * scale)));
+          ctx.imageSmoothingQuality = "high";
+          if (type === "image/jpeg") {
+            ctx.fillStyle = "white";
+            ctx.fillRect(0, 0, width, height);
+          }
+          ctx.drawImage(bitmap, 0, 0, width, height);
+          // Exhaust a useful quality range before reducing resolution.
+          const best = await encode(canvas, type, 0.96);
+          if (best.size <= limit) return { blob: best, width, height };
+          let candidate = await encode(canvas, type, 0.55);
+          if (candidate.size <= limit) {
+            let lo = 0.55,
+              hi = 0.96;
+            for (let i = 0; i < 6; i++) {
+              const mid = (lo + hi) / 2,
+                attempt = await encode(canvas, type, mid);
+              if (attempt.size <= limit) {
+                lo = mid;
+                candidate = attempt;
+              } else hi = mid;
+            }
+            return { blob: candidate, width, height };
+          }
+          if (width === 1 && height === 1) break;
+          scale *= Math.min(0.83, 0.94 * Math.sqrt(limit / candidate.size));
+        }
+        throw Error("Could not fit. Raise the target.");
+      } finally {
+        bitmap.close();
+        canvas.width = canvas.height = 1;
+      }
+    }
+    async function compress() {
+      if (busy) return;
+      if (!queue.length) {
+        $("picker").click();
+        return;
+      }
+      const limit = Number($("target").value) * 1000,
+        type = $("format").value;
+      const edge = Number($("edge").value);
+      resetResults();
+      lock(true);
+      let errors = 0;
+      try {
+        for (const [i, row] of queue.entries()) {
+          message("Processing " + (i + 1) + " of " + queue.length);
+          try {
+            const { blob, width, height } = await fit(
+              row.file,
+              type,
+              limit,
+              edge,
+            );
+            const base =
+              row.file.name
+                .replace(/\.[^.]*$/, "")
+                .replace(/[^a-zA-Z0-9_-]+/g, "-")
+                .slice(0, 80) || "image";
+            row.name =
+              String(i + 1).padStart(2, "0") +
+              "-" +
+              base +
+              (type === "image/jpeg" ? ".jpg" : ".webp");
+            row.output = blob;
+            row.url = URL.createObjectURL(blob);
+            row.link.href = row.url;
+            row.link.download = row.name;
+            row.link.hidden = false;
+            row.result.className = "result";
+            row.result.textContent =
+              width + " × " + height + " · " + size(blob.size);
+          } catch (error) {
+            errors++;
+            row.result.className = "result fail";
+            row.result.textContent =
+              error.name === "Error"
+                ? error.message
+                : "Cannot read this image.";
+          }
+          summary();
+        }
+        message(
+          errors
+            ? errors + " failed. Only successful files are available."
+            : "Every output fits the selected limit.",
+        );
+      } finally {
+        lock(false);
+      }
+    }
+    // Store already-compressed images without recompressing them.
+    const crcTable = Uint32Array.from({ length: 256 }, (_, c) => {
+      for (let bit = 0; bit < 8; bit++)
+        c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0);
+      return c;
+    });
+    function checksum(bytes) {
+      let c = 0xffffffff;
+      for (const byte of bytes) c = (c >>> 8) ^ crcTable[(c ^ byte) & 255];
+      return (c ^ 0xffffffff) >>> 0;
+    }
+    function header(length) {
+      const bytes = new Uint8Array(length),
+        view = new DataView(bytes.buffer);
+      return {
+        bytes,
+        u16: (offset, value) => view.setUint16(offset, value, true),
+        u32: (offset, value) => view.setUint32(offset, value, true),
+      };
+    }
+    async function archive(rows) {
+      const data = [],
+        directory = [];
+      let offset = 0,
+        dirSize = 0;
+      for (const row of rows) {
+        const name = new TextEncoder().encode(row.name),
+          length = row.output.size;
+        const local = header(30),
+          central = header(46);
+        local.u32(0, 0x04034b50);
+        local.u16(4, 20);
+        local.u16(12, 33);
+        local.u32(14, checksum(new Uint8Array(await row.output.arrayBuffer())));
+        local.u32(18, length);
+        local.u32(22, length);
+        local.u16(26, name.length);
+        central.u32(0, 0x02014b50);
+        central.u16(4, 20);
+        central.bytes.set(local.bytes.subarray(4), 6);
+        central.u32(42, offset);
+        data.push(local.bytes, name, row.output);
+        directory.push(central.bytes, name);
+        offset += 30 + name.length + length;
+        dirSize += 46 + name.length;
+      }
+      const end = header(22);
+      end.u32(0, 0x06054b50);
+      end.u16(8, rows.length);
+      end.u16(10, rows.length);
+      end.u32(12, dirSize);
+      end.u32(16, offset);
+      return new Blob([...data, ...directory, end.bytes], {
+        type: "application/zip",
+      });
+    }
+    $("zip").onclick = async () => {
+      lock(true);
+      try {
+        const blob = await archive(queue.filter((row) => row.output));
+        const link = document.createElement("a");
+        link.download = "PixelCrate.zip";
+        link.href = URL.createObjectURL(blob);
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+      } catch {
+        message("ZIP failed. Save the files individually.");
+      } finally {
+        lock(false);
+      }
+    };
+    $("drop").onclick = () => $("picker").click();
+    $("picker").onchange = (e) => {
+      add(e.target.files);
+      e.target.value = "";
+    };
+    $("settings").onsubmit = (e) => {
+      e.preventDefault();
+      compress();
+    };
+    $("settings").oninput = () => {
+      resetResults();
+      message("");
+    };
+    $("clear").onclick = clear;
+    window.ondragover = (e) => {
+      e.preventDefault();
+      $("drop").classList.add("over");
+    };
+    window.ondragleave = () => $("drop").classList.remove("over");
+    window.ondrop = (e) => {
+      e.preventDefault();
+      $("drop").classList.remove("over");
+      add(e.dataTransfer.files);
+    };
+  </script>
+</html>
