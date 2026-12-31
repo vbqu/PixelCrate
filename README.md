@@ -1,16 +1,16 @@
-# PixelCrate
+# Batch Image Compressor · PixelCrate
 
 **Make every image fit the limit.** A single HTML file by [vbqu](https://github.com/vbqu).
 
 Choose a ceiling in kilobytes and drop in a folder's worth of images. PixelCrate checks every encoded file against that ceiling. Save one result or download the whole batch as a ZIP.
 
-[Download ZIP](https://github.com/vbqu/PixelCrate/archive/refs/heads/main.zip) · [View source](index.html)
+[Download ZIP](https://github.com/vbqu/batch-image-compressor/archive/refs/heads/main.zip) · [View source](index.html)
 
 ![Three landscapes compressed below 35 kB each](preview.png)
 
 ## Quick start
 
-1. Save [index.html](https://github.com/vbqu/PixelCrate/blob/main/index.html) using GitHub's **Download raw file** button. Open the saved file in a recent desktop Chromium browser.
+1. Save [index.html](https://github.com/vbqu/batch-image-compressor/blob/main/index.html) using GitHub's **Download raw file** button. Open the saved file in a recent desktop Chromium browser.
 2. Choose a target per image. For a 2 MB upload limit, enter 2000. One kB means 1,000 bytes.
 3. Drop in still JPG, PNG or WebP files. Select **WebP** to keep transparency or **JPEG** to flatten onto white.
 4. Click **Compress batch**. Check the dimensions before saving, especially for screenshots with small text. **Download ZIP** includes only successful outputs.
